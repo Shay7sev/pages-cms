@@ -1,0 +1,24 @@
+version: "3.8"
+
+services:
+  pages-cms:
+    build: .
+    restart: always
+    ports:
+      - "6010:6010"
+
+    # 直接读取你本地的 .env 文件
+    env_file:
+      - .env
+
+    environment:
+      # 再次强调：这里是为了解决 GitHub 连不上的问题
+      # 替换为你宿主机的内网 IP (例如 172.17.0.1) 和代理端口
+      # HTTP_PROXY: "http://172.17.0.1:7890"
+      # HTTPS_PROXY: "http://172.17.0.1:7890"
+      # 数据库和本地回环不走代理
+      NO_PROXY: "localhost,192.168.193.237,127.0.0.1,::1,postgres"
+    extra_hosts:
+      - "github.com:20.205.243.166"
+      - "api.github.com:20.205.243.168"
+      - "github.githubassets.com:185.199.108.154"
